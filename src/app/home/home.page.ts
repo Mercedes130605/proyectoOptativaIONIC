@@ -28,12 +28,10 @@ import {
   ],
   standalone: true
 })
+
 export class HomePage {
-
   async insertar() {
-
     try {
-
       await addDoc(collection(db, 'productos'), {
         metros: 15.6,
         nombre: "Panel doble",
@@ -41,13 +39,8 @@ export class HomePage {
       });
 
       console.log('Datos insertados correctamente');
-
     } catch (error) {
-
       console.error('Error al insertar:', error);
-
     }
-
   }
-
 }
