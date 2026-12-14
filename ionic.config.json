@@ -1,0 +1,7 @@
+{
+  "name": "programaGestionEmpresa",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
