@@ -1,5 +1,4 @@
 <section class="portada">
-
   <div class="portada-contenido">
     <span>ACERO PARA UN MEJOR MAÑANA</span>
 
@@ -14,11 +13,9 @@
       VER PRODUCTOS
     </a>
   </div>
-
 </section>
 
 <section class="categorias">
-
   <div class="titulo">
     <span>NUESTROS MATERIALES</span>
     <h2>CATEGORÍAS DE PRODUCTOS</h2>
@@ -26,10 +23,8 @@
   </div>
 
   <div class="categorias-grid">
-
     @for (categoria of categorias; track categoria.nombre) {
       <a [routerLink]="categoria.enlace" class="categoria">
-
         <img [src]="categoria.imagen" [alt]="categoria.nombre">
 
         <div class="categoria-texto">
@@ -37,16 +32,12 @@
           <p>{{ categoria.descripcion }}</p>
           <span>VER PRODUCTOS →</span>
         </div>
-
       </a>
     }
-
   </div>
-
 </section>
 
 <section class="ventajas">
-
   <div>
     <strong>+20</strong>
     <p>Años de experiencia</p>
@@ -61,5 +52,4 @@
     <strong>ENTREGAS</strong>
     <p>Servicio de distribución</p>
   </div>
-
 </section>

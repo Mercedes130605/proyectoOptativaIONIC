@@ -1,5 +1,4 @@
 <section class="repartos">
-
   <div class="titulo">
     <span>GESTIÓN DE TRANSPORTE</span>
     <h1>Repartos</h1>
@@ -7,7 +6,6 @@
   </div>
 
   <div class="estadisticas">
-
     <article>
       <span>Total de entregas</span>
       <strong>{{ totalEntregas }}</strong>
@@ -31,13 +29,10 @@
         <div [style.width.%]="progreso"></div>
       </div>
     </article>
-
   </div>
 
   <div class="repartos-contenido">
-
     <section class="mapa-contenedor">
-
       <div class="subtitulo">
         <h2>Mapa de distribución</h2>
         <span>Sevilla y alrededores</span>
@@ -50,34 +45,25 @@
         [options]="opcionesMapa">
 
         @for (reparto of repartos; track reparto.numero) {
-
           <map-marker
             [position]="{lat: reparto.lat, lng: reparto.lng}"
             [title]="reparto.cliente">
           </map-marker>
-
         }
-
       </google-map>
-
     </section>
 
     <aside class="lista-repartos">
-
       <h2>Entregas de hoy</h2>
 
       @for (reparto of repartos; track reparto.numero) {
-
         <article class="reparto">
-
           <div class="reparto-cabecera">
-
             <strong>{{ reparto.numero }}</strong>
 
             <span [class.entregado]="reparto.estado === 'Entregado'">
               {{ reparto.estado }}
             </span>
-
           </div>
 
           <h3>{{ reparto.cliente }}</h3>
@@ -87,7 +73,6 @@
           <small>Peso: {{ reparto.peso }}</small>
 
           <div class="acciones">
-
             <button (click)="centrarMapa(reparto)">
               Ver mapa
             </button>
@@ -95,31 +80,19 @@
             <button
               class="seleccionar"
               (click)="cambiarSeleccion(reparto)">
-
               {{ reparto.seleccionado ? 'Quitar' : 'Seleccionar' }}
-
             </button>
 
             @if (reparto.estado !== 'Entregado') {
-
               <button
                 class="completar"
                 (click)="marcarEntregado(reparto)">
-
                 Entregado
-
               </button>
-
             }
-
           </div>
-
         </article>
-
       }
-
     </aside>
-
   </div>
-
 </section>

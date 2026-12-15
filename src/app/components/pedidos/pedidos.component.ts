@@ -9,8 +9,8 @@ import { DecimalPipe } from '@angular/common';
   templateUrl: './pedidos.component.html',
   styleUrls: ['./pedidos.component.scss']
 })
-export class PedidosComponent {
 
+export class PedidosComponent {
   busqueda = '';
 
   pedidos = [
@@ -82,5 +82,4 @@ export class PedidosComponent {
   get totalEntregados() {
     return this.pedidos.filter(p => p.estado === 'Entregado').length;
   }
-
 }

@@ -1,40 +1,29 @@
 <div class="productos-container">
-
   <h1>Productos</h1>
   <p>Catálogo de materiales disponibles</p>
 
   @if (cargando) {
     <p>Cargando productos...</p>
+  } @else if (error) {
+    <p>Error: {{ error }}</p>
+    <button (click)="cargarProductos()">Reintentar</button>
+  } @else if (productos.length === 0) {
+    <p>No hay productos disponibles.</p>
+  } @else {
+    <div class="productos-grid">
+      @for (producto of productos; track producto.id) {
+        <div class="producto-card">
+          <h2>{{ producto.nombre }}</h2>
+
+          <p>
+            <strong>Metros:</strong> {{ producto.metros }}
+          </p>
+
+          <p>
+            <strong>Precio:</strong> {{ producto.precio }} €
+          </p>
+        </div>
+      }
+    </div>
   }
-
-  @if (error) {
-    <p>Error al conectar con Firebase: {{ error }}</p>
-  }
-
-  <div class="productos-grid">
-
-    @for (producto of productos; track producto.id) {
-
-      <div class="producto-card">
-
-        <h2>{{ producto.nombre }}</h2>
-
-        <p>
-          <strong>Metros:</strong> {{ producto.metros }}
-        </p>
-
-        <p>
-          <strong>Precio:</strong> {{ producto.precio }} €
-        </p>
-
-      </div>
-
-    }
-
-    @if (!cargando && productos.length === 0 && !error) {
-      <p>No hay productos disponibles.</p>
-    }
-
-  </div>
-
 </div>

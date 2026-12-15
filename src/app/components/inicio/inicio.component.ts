@@ -8,5 +8,6 @@ import { RouterLink } from '@angular/router';
   templateUrl: './inicio.component.html',
   styleUrls: ['./inicio.component.scss']
 })
+
 export class InicioComponent {
 }

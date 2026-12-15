@@ -1,5 +1,4 @@
 <section class="albaran">
-
   <div class="acciones-superiores">
     <div>
       <span>DOCUMENTACIÓN DE PEDIDOS</span>
@@ -12,9 +11,7 @@
   </div>
 
   <div class="documento">
-
     <div class="documento-cabecera">
-
       <div class="marca">
         <h2>ROMERO</h2>
         <span>DISTRIBUIDOR DE METALES</span>
@@ -23,10 +20,9 @@
       <div class="datos-empresa">
         <strong>ROMERO ACERO Y METALES</strong>
         <p>Sevilla, España</p>
-        <p>Teléfono: +34 915 123 456</p>
-        <p>info@romero.es</p>
+        <p>Teléfono: +34 658 674 631</p>
+        <p>mercedes.romero.romero.alu@iesjulioverne.es</p>
       </div>
-
     </div>
 
     <div class="titulo-documento">
@@ -35,7 +31,6 @@
     </div>
 
     <div class="informacion">
-
       <div>
         <h3>DATOS DEL CLIENTE</h3>
         <p>{{ albaran.cliente }}</p>
@@ -47,11 +42,9 @@
         <p>Número: {{ albaran.pedido }}</p>
         <p>Fecha: {{ albaran.fecha }}</p>
       </div>
-
     </div>
 
     <div class="tabla-productos">
-
       <table>
         <thead>
           <tr>
@@ -63,9 +56,7 @@
         </thead>
 
         <tbody>
-
           @for (producto of productos; track producto.nombre) {
-
             <tr>
               <td>
                 <strong>{{ producto.nombre }}</strong>
@@ -80,12 +71,9 @@
                 {{ producto.cantidad * producto.precio | number:'1.2-2' }} €
               </td>
             </tr>
-
           }
-
         </tbody>
       </table>
-
     </div>
 
     <div class="total">
@@ -94,7 +82,6 @@
     </div>
 
     <div class="estados">
-
       <div>
         <h3>ESTADO DE ENTREGA</h3>
 
@@ -118,20 +105,16 @@
           Cambiar pago
         </button>
       </div>
-
     </div>
 
     <div class="conductor">
-
       <h3>DATOS DEL TRANSPORTISTA</h3>
 
       <p>Conductor: {{ albaran.conductor }}</p>
       <p>Matrícula: {{ albaran.matricula }}</p>
-
     </div>
 
     <div class="firmas">
-
       <div>
         <p>Firma del cliente</p>
         <div class="espacio-firma"></div>
@@ -147,7 +130,5 @@
     <div class="documento-pie">
       ROMERO ACERO Y METALES · Documento de entrega
     </div>
-
   </div>
-
 </section>

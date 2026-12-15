@@ -10,8 +10,8 @@ import { db } from '../../firebase.config';
   templateUrl: './productos.component.html',
   styleUrls: ['./productos.component.scss']
 })
-export class ProductosComponent implements OnInit {
 
+export class ProductosComponent implements OnInit {
   productos: any[] = [];
   cargando = true;
   error = '';
@@ -21,16 +21,15 @@ export class ProductosComponent implements OnInit {
   }
 
   async cargarProductos() {
+    this.cargando = true;
+    this.error = '';
 
     try {
-
       console.log('Conectando con Firebase...');
 
       const referencia = collection(db, 'productos');
 
       const resultado = await getDocs(referencia);
-
-      console.log('Número de documentos:', resultado.size);
 
       this.productos = resultado.docs.map(documento => ({
         id: documento.id,
@@ -38,19 +37,12 @@ export class ProductosComponent implements OnInit {
       }));
 
       console.log('Productos recibidos:', this.productos);
-
     } catch (error: any) {
-
       console.error('Error de Firebase:', error);
 
-      this.error = error.message;
-
+      this.error = error.message || 'No se pudieron cargar los productos.';
     } finally {
-
       this.cargando = false;
-
     }
-
   }
-
 }

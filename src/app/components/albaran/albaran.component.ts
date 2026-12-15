@@ -8,8 +8,8 @@ import { DecimalPipe } from '@angular/common';
   templateUrl: './albaran.component.html',
   styleUrls: ['./albaran.component.scss']
 })
-export class AlbaranComponent {
 
+export class AlbaranComponent {
   albaran = {
     numero: 'ALB-2026-007612',
     pedido: 'RO-2026-001',
@@ -68,5 +68,4 @@ export class AlbaranComponent {
   cambiarEntrega() {
     this.albaran.entregado = !this.albaran.entregado;
   }
-
 }

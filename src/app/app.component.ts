@@ -14,5 +14,6 @@ import { FooterComponent } from './components/layout/footer/footer.component';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
+
 export class AppComponent {
 }

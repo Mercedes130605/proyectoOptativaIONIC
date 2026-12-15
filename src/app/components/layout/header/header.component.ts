@@ -8,11 +8,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
-export class HeaderComponent {
 
+export class HeaderComponent {
   cerrarSesion() {
     localStorage.removeItem('usuario');
     window.location.href = '/home';
   }
-
 }

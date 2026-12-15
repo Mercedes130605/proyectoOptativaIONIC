@@ -1,5 +1,4 @@
 <section class="pedidos">
-
   <div class="titulo">
     <span>GESTIÓN DE CLIENTES Y DISTRIBUCIÓN</span>
     <h1>Pedidos</h1>
@@ -7,7 +6,6 @@
   </div>
 
   <div class="estadisticas">
-
     <article>
       <span>Pendientes</span>
       <strong>{{ totalPendientes }}</strong>
@@ -27,11 +25,9 @@
       <span>Entregados</span>
       <strong>{{ totalEntregados }}</strong>
     </article>
-
   </div>
 
   <div class="tabla-contenedor">
-
     <div class="tabla-cabecera">
       <h2>Listado de pedidos</h2>
 
@@ -54,9 +50,7 @@
     </div>
 
     <div class="tabla-scroll">
-
       <table>
-
         <thead>
           <tr>
             <th>Nº PEDIDO</th>
@@ -70,9 +64,7 @@
         </thead>
 
         <tbody>
-
           @for (pedido of pedidosFiltrados; track pedido.numero) {
-
             <tr>
               <td>{{ pedido.numero }}</td>
               <td>{{ pedido.cliente }}</td>
@@ -98,19 +90,13 @@
                 </select>
               </td>
             </tr>
-
           } @empty {
             <tr>
               <td colspan="7">No hay pedidos disponibles.</td>
             </tr>
           }
-
         </tbody>
-
       </table>
-
     </div>
-
   </div>
-
 </section>

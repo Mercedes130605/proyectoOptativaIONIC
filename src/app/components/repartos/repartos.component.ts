@@ -8,8 +8,8 @@ import { GoogleMapsModule } from '@angular/google-maps';
   templateUrl: './repartos.component.html',
   styleUrls: ['./repartos.component.scss']
 })
-export class RepartosComponent {
 
+export class RepartosComponent {
   centro = {
     lat: 37.3891,
     lng: -5.9845
@@ -115,5 +115,4 @@ export class RepartosComponent {
       zoom: 14
     };
   }
-
 }

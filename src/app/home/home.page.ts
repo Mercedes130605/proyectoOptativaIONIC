@@ -8,8 +8,8 @@ import { RouterLink } from '@angular/router';
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss']
 })
-export class HomePage {
 
+export class HomePage {
   categorias = [
     {
       nombre: 'PERFILES',
@@ -30,5 +30,4 @@ export class HomePage {
       enlace: '/productos'
     }
   ];
-
 }
