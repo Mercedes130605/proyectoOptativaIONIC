@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../../firebase.config';
@@ -16,6 +16,8 @@ export class ProductosComponent implements OnInit {
   cargando = true;
   error = '';
 
+  constructor(private cdr: ChangeDetectorRef) {}
+
   ngOnInit() {
     this.cargarProductos();
   }
@@ -28,6 +30,8 @@ export class ProductosComponent implements OnInit {
       console.log('Conectando con Firebase...');
 
       const referencia = collection(db, 'productos');
+
+      console.log('Consultando colección productos...');
 
       const resultado = await getDocs(referencia);
 
@@ -43,6 +47,11 @@ export class ProductosComponent implements OnInit {
       this.error = error.message || 'No se pudieron cargar los productos.';
     } finally {
       this.cargando = false;
+
+      // Actualizar la vista de Angular
+      this.cdr.detectChanges();
+
+      console.log('Carga finalizada');
     }
   }
 }

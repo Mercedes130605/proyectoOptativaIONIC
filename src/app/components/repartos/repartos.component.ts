@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { GoogleMapsModule } from '@angular/google-maps';
 import { collection, getDocs, updateDoc, doc } from 'firebase/firestore';
 import { db } from '../../firebase.config';
@@ -30,13 +30,23 @@ export class RepartosComponent implements OnInit {
   cargando = true;
   error = '';
 
+  constructor(private cdr: ChangeDetectorRef) {}
+
   ngOnInit() {
     this.cargarRepartos();
   }
 
   async cargarRepartos() {
+    this.cargando = true;
+    this.error = '';
+
     try {
+      console.log('Conectando con Firebase...');
+
       const referencia = collection(db, 'repartos');
+
+      console.log('Consultando colección repartos...');
+
       const resultado = await getDocs(referencia);
 
       this.repartos = resultado.docs.map(documento => ({
@@ -48,9 +58,14 @@ export class RepartosComponent implements OnInit {
       console.log('Repartos recibidos:', this.repartos);
     } catch (error: any) {
       console.error('Error de Firebase:', error);
-      this.error = error.message;
+
+      this.error = error.message || 'No se pudieron cargar los repartos.';
     } finally {
       this.cargando = false;
+
+      this.cdr.detectChanges();
+
+      console.log('Carga de repartos finalizada');
     }
   }
 
@@ -78,6 +93,8 @@ export class RepartosComponent implements OnInit {
 
   cambiarSeleccion(reparto: any) {
     reparto.seleccionado = !reparto.seleccionado;
+
+    this.cdr.detectChanges();
   }
 
   async marcarEntregado(reparto: any) {
@@ -91,6 +108,8 @@ export class RepartosComponent implements OnInit {
       reparto.estado = 'Entregado';
 
       console.log('Reparto actualizado');
+
+      this.cdr.detectChanges();
     } catch (error: any) {
       console.error('Error al actualizar reparto:', error);
     }
@@ -111,5 +130,7 @@ export class RepartosComponent implements OnInit {
       center: this.centro,
       zoom: 14
     };
+
+    this.cdr.detectChanges();
   }
 }

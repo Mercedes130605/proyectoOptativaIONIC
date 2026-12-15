@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
 import { collection, getDocs, updateDoc, doc } from 'firebase/firestore';
@@ -18,13 +18,23 @@ export class PedidosComponent implements OnInit {
   cargando = true;
   error = '';
 
+  constructor(private cdr: ChangeDetectorRef) {}
+
   ngOnInit() {
     this.cargarPedidos();
   }
 
   async cargarPedidos() {
+    this.cargando = true;
+    this.error = '';
+
     try {
+      console.log('Conectando con Firebase...');
+
       const referencia = collection(db, 'pedidos');
+
+      console.log('Consultando colección pedidos...');
+
       const resultado = await getDocs(referencia);
 
       this.pedidos = resultado.docs.map(documento => ({
@@ -35,9 +45,14 @@ export class PedidosComponent implements OnInit {
       console.log('Pedidos recibidos:', this.pedidos);
     } catch (error: any) {
       console.error('Error de Firebase:', error);
-      this.error = error.message;
+
+      this.error = error.message || 'No se pudieron cargar los pedidos.';
     } finally {
       this.cargando = false;
+
+      this.cdr.detectChanges();
+
+      console.log('Carga de pedidos finalizada');
     }
   }
 
@@ -59,6 +74,8 @@ export class PedidosComponent implements OnInit {
       pedido.estado = estado;
 
       console.log('Estado actualizado');
+
+      this.cdr.detectChanges();
     } catch (error: any) {
       console.error('Error al cambiar estado:', error);
     }
