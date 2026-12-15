@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { GoogleMapsModule } from '@angular/google-maps';
+import { collection, getDocs, updateDoc, doc } from 'firebase/firestore';
+import { db } from '../../firebase.config';
 
 @Component({
   selector: 'app-repartos',
@@ -9,7 +11,7 @@ import { GoogleMapsModule } from '@angular/google-maps';
   styleUrls: ['./repartos.component.scss']
 })
 
-export class RepartosComponent {
+export class RepartosComponent implements OnInit {
   centro = {
     lat: 37.3891,
     lng: -5.9845
@@ -24,58 +26,33 @@ export class RepartosComponent {
     fullscreenControl: true
   };
 
-  repartos = [
-    {
-      numero: 'RO-1047',
-      cliente: 'Construcciones Alba',
-      direccion: 'Triana, Sevilla',
-      lat: 37.384,
-      lng: -6.003,
-      peso: '1250 kg',
-      estado: 'Pendiente',
-      seleccionado: true
-    },
-    {
-      numero: 'RO-1048',
-      cliente: 'Metalúrgica Martín',
-      direccion: 'Nervión, Sevilla',
-      lat: 37.382,
-      lng: -5.967,
-      peso: '850 kg',
-      estado: 'Pendiente',
-      seleccionado: true
-    },
-    {
-      numero: 'RO-1049',
-      cliente: 'Obras del Sur',
-      direccion: 'Los Remedios, Sevilla',
-      lat: 37.375,
-      lng: -6.004,
-      peso: '500 kg',
-      estado: 'Entregado',
-      seleccionado: true
-    },
-    {
-      numero: 'RO-1050',
-      cliente: 'Reformas Vega',
-      direccion: 'Macarena, Sevilla',
-      lat: 37.410,
-      lng: -5.987,
-      peso: '700 kg',
-      estado: 'Pendiente',
-      seleccionado: false
-    },
-    {
-      numero: 'RO-1051',
-      cliente: 'Construcciones Sur',
-      direccion: 'Sevilla Este',
-      lat: 37.405,
-      lng: -5.923,
-      peso: '950 kg',
-      estado: 'Pendiente',
-      seleccionado: false
+  repartos: any[] = [];
+  cargando = true;
+  error = '';
+
+  ngOnInit() {
+    this.cargarRepartos();
+  }
+
+  async cargarRepartos() {
+    try {
+      const referencia = collection(db, 'repartos');
+      const resultado = await getDocs(referencia);
+
+      this.repartos = resultado.docs.map(documento => ({
+        id: documento.id,
+        seleccionado: false,
+        ...documento.data()
+      }));
+
+      console.log('Repartos recibidos:', this.repartos);
+    } catch (error: any) {
+      console.error('Error de Firebase:', error);
+      this.error = error.message;
+    } finally {
+      this.cargando = false;
     }
-  ];
+  }
 
   get totalEntregas() {
     return this.repartos.length;
@@ -86,6 +63,10 @@ export class RepartosComponent {
   }
 
   get progreso() {
+    if (this.totalEntregas === 0) {
+      return 0;
+    }
+
     return Math.round(
       (this.entregasCompletadas / this.totalEntregas) * 100
     );
@@ -99,14 +80,30 @@ export class RepartosComponent {
     reparto.seleccionado = !reparto.seleccionado;
   }
 
-  marcarEntregado(reparto: any) {
-    reparto.estado = 'Entregado';
+  async marcarEntregado(reparto: any) {
+    try {
+      const referencia = doc(db, 'repartos', reparto.id);
+
+      await updateDoc(referencia, {
+        estado: 'Entregado'
+      });
+
+      reparto.estado = 'Entregado';
+
+      console.log('Reparto actualizado');
+    } catch (error: any) {
+      console.error('Error al actualizar reparto:', error);
+    }
+  }
+
+  convertirNumero(valor: any): number {
+    return Number(valor);
   }
 
   centrarMapa(reparto: any) {
     this.centro = {
-      lat: reparto.lat,
-      lng: reparto.lng
+      lat: this.convertirNumero(reparto.lat),
+      lng: this.convertirNumero(reparto.lng)
     };
 
     this.opcionesMapa = {

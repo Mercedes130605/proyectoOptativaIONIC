@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
+import { collection, getDocs, updateDoc, doc } from 'firebase/firestore';
+import { db } from '../../firebase.config';
 
 @Component({
   selector: 'app-pedidos',
@@ -10,61 +12,56 @@ import { DecimalPipe } from '@angular/common';
   styleUrls: ['./pedidos.component.scss']
 })
 
-export class PedidosComponent {
+export class PedidosComponent implements OnInit {
   busqueda = '';
+  pedidos: any[] = [];
+  cargando = true;
+  error = '';
 
-  pedidos = [
-    {
-      numero: 'RO-2026-001',
-      cliente: 'Construcciones Alba',
-      fecha: '15/12/2026',
-      materiales: 'Viga IPE, Tubo 100',
-      total: 3450,
-      estado: 'Pendiente'
-    },
-    {
-      numero: 'RO-2026-002',
-      cliente: 'Metalúrgica Martín',
-      fecha: '14/12/2026',
-      materiales: 'Chapa inoxidable',
-      total: 1250,
-      estado: 'En preparación'
-    },
-    {
-      numero: 'RO-2026-003',
-      cliente: 'Obras del Sur',
-      fecha: '13/12/2026',
-      materiales: 'Hierro redondo',
-      total: 890,
-      estado: 'Asignado'
-    },
-    {
-      numero: 'RO-2026-004',
-      cliente: 'Reformas Sevilla',
-      fecha: '12/12/2026',
-      materiales: 'Tubos galvanizados',
-      total: 2100,
-      estado: 'Entregado'
-    },
-    {
-      numero: 'RO-2026-005',
-      cliente: 'Construcciones Vega',
-      fecha: '11/12/2026',
-      materiales: 'Chapas y perfiles',
-      total: 4200,
-      estado: 'Pendiente'
+  ngOnInit() {
+    this.cargarPedidos();
+  }
+
+  async cargarPedidos() {
+    try {
+      const referencia = collection(db, 'pedidos');
+      const resultado = await getDocs(referencia);
+
+      this.pedidos = resultado.docs.map(documento => ({
+        id: documento.id,
+        ...documento.data()
+      }));
+
+      console.log('Pedidos recibidos:', this.pedidos);
+    } catch (error: any) {
+      console.error('Error de Firebase:', error);
+      this.error = error.message;
+    } finally {
+      this.cargando = false;
     }
-  ];
+  }
 
   get pedidosFiltrados() {
     return this.pedidos.filter(pedido =>
-      pedido.numero.toLowerCase().includes(this.busqueda.toLowerCase()) ||
-      pedido.cliente.toLowerCase().includes(this.busqueda.toLowerCase())
+      (pedido.numero || '').toLowerCase().includes(this.busqueda.toLowerCase()) ||
+      (pedido.cliente || '').toLowerCase().includes(this.busqueda.toLowerCase())
     );
   }
 
-  cambiarEstado(pedido: any, estado: string) {
-    pedido.estado = estado;
+  async cambiarEstado(pedido: any, estado: string) {
+    try {
+      const referencia = doc(db, 'pedidos', pedido.id);
+
+      await updateDoc(referencia, {
+        estado: estado
+      });
+
+      pedido.estado = estado;
+
+      console.log('Estado actualizado');
+    } catch (error: any) {
+      console.error('Error al cambiar estado:', error);
+    }
   }
 
   get totalPendientes() {

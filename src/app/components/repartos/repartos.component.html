@@ -5,94 +5,107 @@
     <p>Control de entregas y asignación de conductores.</p>
   </div>
 
-  <div class="estadisticas">
-    <article>
-      <span>Total de entregas</span>
-      <strong>{{ totalEntregas }}</strong>
-    </article>
+  @if (cargando) {
+    <p>Cargando repartos...</p>
+  } @else if (error) {
+    <p>Error al conectar con Firebase: {{ error }}</p>
+    <button (click)="cargarRepartos()">Reintentar</button>
+  } @else {
+    <div class="estadisticas">
+      <article>
+        <span>Total de entregas</span>
+        <strong>{{ totalEntregas }}</strong>
+      </article>
 
-    <article>
-      <span>Seleccionadas</span>
-      <strong>{{ repartosSeleccionados.length }}</strong>
-    </article>
+      <article>
+        <span>Seleccionadas</span>
+        <strong>{{ repartosSeleccionados.length }}</strong>
+      </article>
 
-    <article>
-      <span>Entregadas</span>
-      <strong>{{ entregasCompletadas }}</strong>
-    </article>
+      <article>
+        <span>Entregadas</span>
+        <strong>{{ entregasCompletadas }}</strong>
+      </article>
 
-    <article>
-      <span>Progreso</span>
-      <strong>{{ progreso }}%</strong>
+      <article>
+        <span>Progreso</span>
+        <strong>{{ progreso }}%</strong>
 
-      <div class="barra">
-        <div [style.width.%]="progreso"></div>
-      </div>
-    </article>
-  </div>
+        <div class="barra">
+          <div [style.width.%]="progreso"></div>
+        </div>
+      </article>
+    </div>
 
-  <div class="repartos-contenido">
-    <section class="mapa-contenedor">
-      <div class="subtitulo">
-        <h2>Mapa de distribución</h2>
-        <span>Sevilla y alrededores</span>
-      </div>
+    <div class="repartos-contenido">
+      <section class="mapa-contenedor">
+        <div class="subtitulo">
+          <h2>Mapa de distribución</h2>
+          <span>Sevilla y alrededores</span>
+        </div>
 
-      <google-map
-        height="480px"
-        width="100%"
-        [center]="centro"
-        [options]="opcionesMapa">
+        <google-map
+          height="480px"
+          width="100%"
+          [center]="centro"
+          [options]="opcionesMapa">
 
-        @for (reparto of repartos; track reparto.numero) {
-          <map-marker
-            [position]="{lat: reparto.lat, lng: reparto.lng}"
-            [title]="reparto.cliente">
-          </map-marker>
-        }
-      </google-map>
-    </section>
+          @for (reparto of repartos; track reparto.id) {
+            <map-marker
+              [position]="{
+                lat: convertirNumero(reparto.lat),
+                lng: convertirNumero(reparto.lng)
+              }"
+              [title]="reparto.cliente">
+            </map-marker>
+          }
+        </google-map>
+      </section>
 
-    <aside class="lista-repartos">
-      <h2>Entregas de hoy</h2>
+      <aside class="lista-repartos">
+        <h2>Entregas de hoy</h2>
 
-      @for (reparto of repartos; track reparto.numero) {
-        <article class="reparto">
-          <div class="reparto-cabecera">
-            <strong>{{ reparto.numero }}</strong>
+        @for (reparto of repartos; track reparto.id) {
+          <article class="reparto">
+            <div class="reparto-cabecera">
+              <strong>{{ reparto.numero }}</strong>
 
-            <span [class.entregado]="reparto.estado === 'Entregado'">
-              {{ reparto.estado }}
-            </span>
-          </div>
+              <span [class.entregado]="reparto.estado === 'Entregado'">
+                {{ reparto.estado }}
+              </span>
 
-          <h3>{{ reparto.cliente }}</h3>
+            </div>
 
-          <p>{{ reparto.direccion }}</p>
+            <h3>{{ reparto.cliente }}</h3>
 
-          <small>Peso: {{ reparto.peso }}</small>
+            <p>{{ reparto.direccion }}</p>
 
-          <div class="acciones">
-            <button (click)="centrarMapa(reparto)">
-              Ver mapa
-            </button>
+            <small>Peso: {{ reparto.peso }}</small>
 
-            <button
-              class="seleccionar"
-              (click)="cambiarSeleccion(reparto)">
-              {{ reparto.seleccionado ? 'Quitar' : 'Seleccionar' }}
-            </button>
-
-            @if (reparto.estado !== 'Entregado') {
-              <button
-                class="completar"
-                (click)="marcarEntregado(reparto)">
-                Entregado
+            <div class="acciones">
+              <button (click)="centrarMapa(reparto)">
+                Ver mapa
               </button>
-            }
-          </div>
-        </article>
-      }
-    </aside>
-  </div>
+
+              <button
+                class="seleccionar"
+                (click)="cambiarSeleccion(reparto)">
+                {{ reparto.seleccionado ? 'Quitar' : 'Seleccionar' }}
+              </button>
+
+              @if (reparto.estado !== 'Entregado') {
+                <button
+                  class="completar"
+                  (click)="marcarEntregado(reparto)">
+                  Entregado
+                </button>
+              }
+            </div>
+          </article>
+        } @empty {
+          <p>No hay repartos disponibles.</p>
+        }
+      </aside>
+    </div>
+  }
 </section>
