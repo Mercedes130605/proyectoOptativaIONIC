@@ -1,12 +1,20 @@
-
 <div class="productos-container">
 
   <h1>Productos</h1>
   <p>Catálogo de materiales disponibles</p>
 
+  @if (cargando) {
+    <p>Cargando productos...</p>
+  }
+
+  @if (error) {
+    <p>Error al conectar con Firebase: {{ error }}</p>
+  }
+
   <div class="productos-grid">
 
     @for (producto of productos; track producto.id) {
+
       <div class="producto-card">
 
         <h2>{{ producto.nombre }}</h2>
@@ -20,9 +28,10 @@
         </p>
 
       </div>
+
     }
 
-    @if (productos.length === 0) {
+    @if (!cargando && productos.length === 0 && !error) {
       <p>No hay productos disponibles.</p>
     }
 
