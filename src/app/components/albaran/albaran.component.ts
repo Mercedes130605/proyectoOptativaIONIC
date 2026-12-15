@@ -1,58 +1,88 @@
-import { Component } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule, DecimalPipe } from '@angular/common';
+
+import {
+  collection,
+  getDocs
+} from 'firebase/firestore';
+
+import { db } from '../../firebase.config';
 
 @Component({
   selector: 'app-albaran',
   standalone: true,
-  imports: [DecimalPipe],
+  imports: [CommonModule, DecimalPipe],
   templateUrl: './albaran.component.html',
   styleUrls: ['./albaran.component.scss']
 })
 
-export class AlbaranComponent {
-  albaran = {
-    numero: 'ALB-2026-007612',
-    pedido: 'RO-2026-001',
-    fecha: '15/12/2026',
-    cliente: 'Construcciones Alba',
-    direccion: 'Calle Industria, Sevilla',
-    conductor: 'David Romero',
-    matricula: '1234 ABC',
-    entregado: true,
-    pagado: false
-  };
+export class AlbaranComponent implements OnInit {
+  albaran: any = null;
+  productos: any[] = [];
 
-  productos = [
-    {
-      nombre: 'Viga IPE 200',
-      descripcion: 'Perfil estructural de acero',
-      cantidad: 24,
-      precio: 42.50
-    },
-    {
-      nombre: 'Tubo 100',
-      descripcion: 'Tubo galvanizado',
-      cantidad: 10,
-      precio: 28.50
-    },
-    {
-      nombre: 'Hierro redondo',
-      descripcion: 'Barra de acero',
-      cantidad: 15,
-      precio: 12.30
-    },
-    {
-      nombre: 'Chapa inoxidable',
-      descripcion: 'Chapa de acero inoxidable',
-      cantidad: 5,
-      precio: 65.20
+  cargando = true;
+  error = '';
+
+  constructor(private cdr: ChangeDetectorRef) {}
+
+  ngOnInit() {
+    this.cargarAlbaranes();
+  }
+
+  async cargarAlbaranes() {
+    this.cargando = true;
+    this.error = '';
+
+    try {
+      console.log('Conectando con Firebase...');
+
+      const referencia = collection(db, 'albaranes');
+
+      console.log('Consultando colección albaranes...');
+
+      const resultado = await getDocs(referencia);
+
+      const albaranes = resultado.docs.map(documento => ({
+        id: documento.id,
+        ...documento.data()
+      }));
+
+      console.log('Albaranes recibidos:', albaranes);
+
+      if (albaranes.length === 0) {
+        this.albaran = null;
+        this.productos = [];
+      } else {
+        // Cogemos el primer albarán recibido
+        this.albaran = albaranes[0];
+
+        // Recuperamos los productos del albarán
+        this.productos = Array.isArray(this.albaran.productos)
+          ? this.albaran.productos
+          : [];
+
+        console.log('Albarán seleccionado:', this.albaran);
+        console.log('Productos del albarán:', this.productos);
+      }
+    } catch (error: any) {
+      console.error('Error de Firebase:', error);
+
+      this.error = error.message || 'No se pudieron cargar los albaranes.';
+    } finally {
+      this.cargando = false;
+
+      // Actualizar la vista de Angular
+      this.cdr.detectChanges();
+
+      console.log('Carga de albaranes finalizada');
     }
-  ];
+  }
 
+  // Calculamos el importe total
   get total() {
     return this.productos.reduce(
       (suma, producto) =>
-        suma + producto.cantidad * producto.precio,
+        suma + (Number(producto.cantidad) * Number(producto.precio)),
       0
     );
   }
