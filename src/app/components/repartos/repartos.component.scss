@@ -1,0 +1,171 @@
+.repartos {
+  padding: 35px 5%;
+  background: #101820;
+  color: white;
+  min-height: 700px;
+}
+
+.titulo span {
+  color: #f07819;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.titulo h1 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.titulo p {
+  color: #aaa;
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.estadisticas article {
+  background: #192630;
+  border: 1px solid #33434d;
+  padding: 20px;
+}
+
+.estadisticas span {
+  display: block;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.estadisticas strong {
+  display: block;
+  font-size: 27px;
+  margin-top: 10px;
+  color: #f07819;
+}
+
+.barra {
+  height: 6px;
+  background: #34434c;
+  margin-top: 10px;
+}
+
+.barra div {
+  height: 100%;
+  background: #f07819;
+}
+
+.repartos-contenido {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 20px;
+}
+
+.mapa-contenedor,
+.lista-repartos {
+  background: #192630;
+  padding: 20px;
+  min-width: 0;
+}
+
+.subtitulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.subtitulo h2,
+.lista-repartos h2 {
+  font-size: 18px;
+}
+
+.subtitulo span {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.lista-repartos {
+  max-height: 590px;
+  overflow-y: auto;
+}
+
+.reparto {
+  padding: 15px 0;
+  border-bottom: 1px solid #34434c;
+}
+
+.reparto-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reparto-cabecera strong {
+  color: #f07819;
+}
+
+.reparto-cabecera span {
+  background: #4a361d;
+  color: #ffc078;
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+.reparto-cabecera span.entregado {
+  background: #194b36;
+  color: #8de0ae;
+}
+
+.reparto h3 {
+  font-size: 14px;
+}
+
+.reparto p,
+.reparto small {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.acciones button {
+  border: none;
+  padding: 8px 10px;
+  background: #354550;
+  color: white;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.acciones button:hover {
+  background: #e97519;
+}
+
+.acciones .completar {
+  background: #187b4a;
+}
+
+@media (max-width: 900px) {
+  .repartos-contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .estadisticas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .estadisticas {
+    grid-template-columns: 1fr;
+  }
+}

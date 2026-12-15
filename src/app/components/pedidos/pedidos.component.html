@@ -1,1 +1,116 @@
-<p>pedidos works!</p>
+<section class="pedidos">
+
+  <div class="titulo">
+    <span>GESTIÓN DE CLIENTES Y DISTRIBUCIÓN</span>
+    <h1>Pedidos</h1>
+    <p>Consulta y administra los pedidos de tus clientes.</p>
+  </div>
+
+  <div class="estadisticas">
+
+    <article>
+      <span>Pendientes</span>
+      <strong>{{ totalPendientes }}</strong>
+    </article>
+
+    <article>
+      <span>En preparación</span>
+      <strong>{{ totalPreparacion }}</strong>
+    </article>
+
+    <article>
+      <span>Asignados</span>
+      <strong>{{ totalAsignados }}</strong>
+    </article>
+
+    <article>
+      <span>Entregados</span>
+      <strong>{{ totalEntregados }}</strong>
+    </article>
+
+  </div>
+
+  <div class="tabla-contenedor">
+
+    <div class="tabla-cabecera">
+      <h2>Listado de pedidos</h2>
+
+      <input
+        type="text"
+        placeholder="Buscar cliente o pedido..."
+        [(ngModel)]="busqueda"
+      >
+
+      <button (click)="pedidos.unshift({
+        numero: 'RO-2026-' + (pedidos.length + 1),
+        cliente: 'Nuevo cliente',
+        fecha: '15/12/2026',
+        materiales: 'Sin materiales',
+        total: 0,
+        estado: 'Pendiente'
+      })">
+        + Nuevo pedido
+      </button>
+    </div>
+
+    <div class="tabla-scroll">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Nº PEDIDO</th>
+            <th>CLIENTE</th>
+            <th>FECHA</th>
+            <th>MATERIALES</th>
+            <th>TOTAL</th>
+            <th>ESTADO</th>
+            <th>CAMBIAR ESTADO</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (pedido of pedidosFiltrados; track pedido.numero) {
+
+            <tr>
+              <td>{{ pedido.numero }}</td>
+              <td>{{ pedido.cliente }}</td>
+              <td>{{ pedido.fecha }}</td>
+              <td>{{ pedido.materiales }}</td>
+              <td>{{ pedido.total | number:'1.2-2' }} €</td>
+
+              <td>
+                <span class="estado" [class]="pedido.estado.replace(' ', '-').toLowerCase()">
+                  {{ pedido.estado }}
+                </span>
+              </td>
+
+              <td>
+                <select
+                  [value]="pedido.estado"
+                  (change)="cambiarEstado(pedido, $any($event.target).value)"
+                >
+                  <option>Pendiente</option>
+                  <option>En preparación</option>
+                  <option>Asignado</option>
+                  <option>Entregado</option>
+                </select>
+              </td>
+            </tr>
+
+          } @empty {
+            <tr>
+              <td colspan="7">No hay pedidos disponibles.</td>
+            </tr>
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>

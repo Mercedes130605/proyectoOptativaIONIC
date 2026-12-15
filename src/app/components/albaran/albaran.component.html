@@ -1,1 +1,153 @@
-<p>albaran works!</p>
+<section class="albaran">
+
+  <div class="acciones-superiores">
+    <div>
+      <span>DOCUMENTACIÓN DE PEDIDOS</span>
+      <h1>Albarán de entrega</h1>
+    </div>
+
+    <button (click)="imprimir()">
+      Imprimir / Descargar PDF
+    </button>
+  </div>
+
+  <div class="documento">
+
+    <div class="documento-cabecera">
+
+      <div class="marca">
+        <h2>ROMERO</h2>
+        <span>DISTRIBUIDOR DE METALES</span>
+      </div>
+
+      <div class="datos-empresa">
+        <strong>ROMERO ACERO Y METALES</strong>
+        <p>Sevilla, España</p>
+        <p>Teléfono: +34 915 123 456</p>
+        <p>info@romero.es</p>
+      </div>
+
+    </div>
+
+    <div class="titulo-documento">
+      <h2>ALBARÁN DE ENTREGA</h2>
+      <strong>{{ albaran.numero }}</strong>
+    </div>
+
+    <div class="informacion">
+
+      <div>
+        <h3>DATOS DEL CLIENTE</h3>
+        <p>{{ albaran.cliente }}</p>
+        <p>{{ albaran.direccion }}</p>
+      </div>
+
+      <div>
+        <h3>DATOS DEL PEDIDO</h3>
+        <p>Número: {{ albaran.pedido }}</p>
+        <p>Fecha: {{ albaran.fecha }}</p>
+      </div>
+
+    </div>
+
+    <div class="tabla-productos">
+
+      <table>
+        <thead>
+          <tr>
+            <th>CONCEPTO</th>
+            <th>CANTIDAD</th>
+            <th>PRECIO UNITARIO</th>
+            <th>IMPORTE</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (producto of productos; track producto.nombre) {
+
+            <tr>
+              <td>
+                <strong>{{ producto.nombre }}</strong>
+                <small>{{ producto.descripcion }}</small>
+              </td>
+
+              <td>{{ producto.cantidad }}</td>
+
+              <td>{{ producto.precio | number:'1.2-2' }} €</td>
+
+              <td>
+                {{ producto.cantidad * producto.precio | number:'1.2-2' }} €
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="total">
+      <span>TOTAL DEL PEDIDO</span>
+      <strong>{{ total | number:'1.2-2' }} €</strong>
+    </div>
+
+    <div class="estados">
+
+      <div>
+        <h3>ESTADO DE ENTREGA</h3>
+
+        <span [class.correcto]="albaran.entregado">
+          {{ albaran.entregado ? 'ENTREGADO' : 'PENDIENTE' }}
+        </span>
+
+        <button (click)="cambiarEntrega()">
+          Cambiar estado
+        </button>
+      </div>
+
+      <div>
+        <h3>ESTADO DEL PAGO</h3>
+
+        <span [class.correcto]="albaran.pagado">
+          {{ albaran.pagado ? 'PAGADO' : 'PENDIENTE DE PAGO' }}
+        </span>
+
+        <button (click)="cambiarPago()">
+          Cambiar pago
+        </button>
+      </div>
+
+    </div>
+
+    <div class="conductor">
+
+      <h3>DATOS DEL TRANSPORTISTA</h3>
+
+      <p>Conductor: {{ albaran.conductor }}</p>
+      <p>Matrícula: {{ albaran.matricula }}</p>
+
+    </div>
+
+    <div class="firmas">
+
+      <div>
+        <p>Firma del cliente</p>
+        <div class="espacio-firma"></div>
+      </div>
+
+      <div>
+        <p>Firma del transportista</p>
+        <div class="espacio-firma"></div>
+      </div>
+
+    </div>
+
+    <div class="documento-pie">
+      ROMERO ACERO Y METALES · Documento de entrega
+    </div>
+
+  </div>
+
+</section>

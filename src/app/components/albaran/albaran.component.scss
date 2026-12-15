@@ -1,0 +1,254 @@
+.albaran {
+  padding: 40px 6%;
+  background: #f1f2f3;
+  min-height: 700px;
+}
+
+.acciones-superiores {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.acciones-superiores span {
+  color: #e97519;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.acciones-superiores h1 {
+  color: #17212a;
+}
+
+.acciones-superiores button {
+  background: #e97519;
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  cursor: pointer;
+}
+
+.documento {
+  background: white;
+  max-width: 1050px;
+  margin: auto;
+  padding: 45px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.documento-cabecera {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #e97519;
+  padding-bottom: 25px;
+}
+
+.marca h2 {
+  color: #17212a;
+  font-size: 34px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.marca span {
+  font-size: 10px;
+  color: #777;
+}
+
+.datos-empresa {
+  text-align: right;
+}
+
+.datos-empresa p {
+  color: #777;
+  font-size: 12px;
+}
+
+.titulo-documento {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 35px 0;
+  gap: 15px;
+}
+
+.titulo-documento h2 {
+  color: #17212a;
+  font-size: 22px;
+}
+
+.titulo-documento strong {
+  color: #e97519;
+}
+
+.informacion {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.informacion h3,
+.conductor h3,
+.estados h3 {
+  font-size: 12px;
+  color: #e97519;
+}
+
+.informacion p,
+.conductor p {
+  font-size: 13px;
+  color: #555;
+}
+
+.tabla-productos {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+}
+
+th {
+  background: #17212a;
+  color: white;
+  padding: 15px 10px;
+  text-align: left;
+  font-size: 11px;
+}
+
+td {
+  padding: 16px 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 12px;
+  color: #555;
+}
+
+td small {
+  display: block;
+  color: #999;
+  margin-top: 5px;
+}
+
+.total {
+  display: flex;
+  justify-content: flex-end;
+  gap: 30px;
+  padding: 25px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.total span {
+  font-weight: bold;
+}
+
+.total strong {
+  color: #e97519;
+  font-size: 22px;
+}
+
+.estados {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.estados span {
+  display: block;
+  margin: 12px 0;
+  font-size: 12px;
+  color: #a45b00;
+}
+
+.estados span.correcto {
+  color: #16834b;
+}
+
+.estados button {
+  border: 1px solid #ddd;
+  background: white;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.conductor {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f7f7f7;
+}
+
+.firmas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 45px;
+}
+
+.firmas p {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.espacio-firma {
+  height: 90px;
+  border-bottom: 1px solid #999;
+}
+
+.documento-pie {
+  margin-top: 40px;
+  padding-top: 15px;
+  border-top: 1px solid #ddd;
+  text-align: center;
+  color: #999;
+  font-size: 11px;
+}
+
+@media (max-width: 650px) {
+  .documento {
+    padding: 20px;
+  }
+
+  .documento-cabecera,
+  .titulo-documento {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .datos-empresa {
+    text-align: left;
+  }
+
+  .informacion,
+  .estados,
+  .firmas {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones-superiores {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media print {
+  .acciones-superiores,
+  app-header,
+  app-footer {
+    display: none !important;
+  }
+
+  .albaran {
+    padding: 0;
+    background: white;
+  }
+
+  .documento {
+    box-shadow: none;
+    max-width: none;
+  }
+}

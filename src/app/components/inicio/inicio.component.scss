@@ -1,0 +1,45 @@
+.empresa {
+  padding: 65px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+  background: white;
+}
+
+.empresa-imagen img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.empresa-texto span {
+  color: #ed7418;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.empresa-texto h1 {
+  color: #17212a;
+  font-size: 35px;
+}
+
+.empresa-texto p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.empresa-texto a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 13px 22px;
+  background: #ed7418;
+  color: white;
+  text-decoration: none;
+}
+
+@media (max-width: 750px) {
+  .empresa {
+    grid-template-columns: 1fr;
+  }
+}

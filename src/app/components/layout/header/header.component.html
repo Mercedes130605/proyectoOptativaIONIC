@@ -1,1 +1,35 @@
-<p>header works!</p>
+<header class="cabecera">
+
+  <div class="barra-superior">
+    <span>Teléfono: +34 915 123 456</span>
+    <span>Correo: info@romero.es</span>
+    <span>Horario: L-V 7:30 - 18:00</span>
+  </div>
+
+  <nav class="navegacion">
+
+    <a routerLink="/home" class="logo">
+      <span class="logo-icono">R</span>
+      <span>
+        <strong>ROMERO</strong>
+        <small>DISTRIBUIDOR DE METALES</small>
+      </span>
+    </a>
+
+    <div class="enlaces">
+      <a routerLink="/home" routerLinkActive="activo">Inicio</a>
+      <a routerLink="/productos" routerLinkActive="activo">Productos</a>
+      <a routerLink="/inicio" routerLinkActive="activo">Empresa</a>
+      <a routerLink="/pedidos" routerLinkActive="activo">Pedidos</a>
+      <a routerLink="/repartos" routerLinkActive="activo">Repartos</a>
+      <a routerLink="/albaran" routerLinkActive="activo">Albaranes</a>
+    </div>
+
+    <div class="cuenta">
+      <a routerLink="/inicio">Mi perfil</a>
+      <button (click)="cerrarSesion()">Salir</button>
+    </div>
+
+  </nav>
+
+</header>

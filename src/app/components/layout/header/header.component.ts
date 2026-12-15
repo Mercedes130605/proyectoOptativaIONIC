@@ -1,13 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-header',
+  standalone: true,
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss'],
-  imports: [],
+  styleUrls: ['./header.component.scss']
 })
-export class HeaderComponent implements OnInit {
-  constructor() {}
+export class HeaderComponent {
 
-  ngOnInit() {}
+  cerrarSesion() {
+    localStorage.removeItem('usuario');
+    window.location.href = '/home';
+  }
+
 }

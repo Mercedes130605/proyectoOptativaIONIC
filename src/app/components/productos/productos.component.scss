@@ -1,0 +1,152 @@
+.catalogo {
+  padding: 40px 5%;
+  background: #f3f4f5;
+  min-height: 600px;
+}
+
+.cabecera-catalogo span {
+  color: #e97519;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.cabecera-catalogo h1 {
+  color: #17212a;
+  font-size: 30px;
+}
+
+.cabecera-catalogo p {
+  color: #777;
+}
+
+.catalogo-contenido {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.filtros {
+  background: white;
+  padding: 25px;
+  height: fit-content;
+}
+
+.filtros h3 {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.filtros label {
+  display: block;
+  margin: 15px 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.filtros input {
+  accent-color: #e97519;
+  margin-right: 8px;
+}
+
+.limpiar {
+  border: none;
+  background: transparent;
+  color: #e97519;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.buscador {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+  align-items: center;
+}
+
+.buscador input {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #ddd;
+  background: white;
+}
+
+.buscador span {
+  color: #777;
+  font-size: 13px;
+}
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.producto {
+  background: white;
+  overflow: hidden;
+}
+
+.producto img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+}
+
+.producto-info {
+  padding: 18px;
+}
+
+.producto-info small {
+  color: #e97519;
+}
+
+.producto-info h3 {
+  color: #17212a;
+  font-size: 17px;
+}
+
+.producto-info p {
+  color: #777;
+  font-size: 13px;
+}
+
+.producto-info strong {
+  display: block;
+  margin: 15px 0;
+  color: #17212a;
+}
+
+.producto-info button {
+  width: 100%;
+  background: #17212a;
+  color: white;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.producto-info button:hover {
+  background: #e97519;
+}
+
+.sin-resultados {
+  color: #777;
+}
+
+@media (max-width: 950px) {
+  .productos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .catalogo-contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .productos-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,67 @@
+.pie {
+  background: #080d11;
+  color: white;
+  padding: 45px 6% 15px;
+  border-top: 3px solid #d96819;
+}
+
+.pie-contenido {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+  gap: 30px;
+  padding-bottom: 35px;
+}
+
+.marca h2 {
+  font-size: 35px;
+  letter-spacing: 4px;
+}
+
+.marca p,
+.contacto p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.pie h3 {
+  color: #f07819;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.pie-contenido a {
+  display: block;
+  text-decoration: none;
+  color: #bbb;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.pie-contenido a:hover {
+  color: #f07819;
+}
+
+.pie-inferior {
+  border-top: 1px solid #343b40;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  color: #999;
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  .pie-contenido {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pie-inferior {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 450px) {
+  .pie-contenido {
+    grid-template-columns: 1fr;
+  }
+}

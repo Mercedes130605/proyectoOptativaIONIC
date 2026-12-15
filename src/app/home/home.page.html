@@ -1,11 +1,65 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Firebase Ionic</ion-title>
-  </ion-toolbar>
-</ion-header>
+<section class="portada">
 
-<ion-content class="ion-padding">
-  <ion-button expand="block" (click)="insertar()">
-    Insertar producto
-  </ion-button>
-</ion-content>
+  <div class="portada-contenido">
+    <span>ACERO PARA UN MEJOR MAÑANA</span>
+
+    <h1>HIERRO QUE MUEVE INDUSTRIAS</h1>
+
+    <p>
+      Distribuimos acero y metales de alta calidad
+      para los proyectos que construyen el país.
+    </p>
+
+    <a routerLink="/productos" class="boton">
+      VER PRODUCTOS
+    </a>
+  </div>
+
+</section>
+
+<section class="categorias">
+
+  <div class="titulo">
+    <span>NUESTROS MATERIALES</span>
+    <h2>CATEGORÍAS DE PRODUCTOS</h2>
+    <p>Encuentra el material que necesitas para tu proyecto.</p>
+  </div>
+
+  <div class="categorias-grid">
+
+    @for (categoria of categorias; track categoria.nombre) {
+      <a [routerLink]="categoria.enlace" class="categoria">
+
+        <img [src]="categoria.imagen" [alt]="categoria.nombre">
+
+        <div class="categoria-texto">
+          <h3>{{ categoria.nombre }}</h3>
+          <p>{{ categoria.descripcion }}</p>
+          <span>VER PRODUCTOS →</span>
+        </div>
+
+      </a>
+    }
+
+  </div>
+
+</section>
+
+<section class="ventajas">
+
+  <div>
+    <strong>+20</strong>
+    <p>Años de experiencia</p>
+  </div>
+
+  <div>
+    <strong>CALIDAD</strong>
+    <p>Materiales certificados</p>
+  </div>
+
+  <div>
+    <strong>ENTREGAS</strong>
+    <p>Servicio de distribución</p>
+  </div>
+
+</section>

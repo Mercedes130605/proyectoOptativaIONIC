@@ -1,0 +1,97 @@
+.cabecera {
+  background: #080d11;
+  color: white;
+}
+
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 5%;
+  background: #10171d;
+  border-bottom: 1px solid #343b40;
+  color: #bbb;
+  font-size: 12px;
+}
+
+.navegacion {
+  min-height: 85px;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+}
+
+.logo-icono {
+  color: #f07819;
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.logo strong {
+  display: block;
+  font-size: 23px;
+  letter-spacing: 3px;
+}
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  color: #aaa;
+}
+
+.enlaces {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.enlaces a,
+.cuenta a {
+  text-decoration: none;
+  color: #ddd;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.enlaces a:hover,
+.enlaces a.activo {
+  color: #f07819;
+}
+
+.cuenta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.cuenta button {
+  background: #f07819;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .navegacion {
+    flex-direction: column;
+  }
+
+  .enlaces {
+    justify-content: center;
+  }
+
+  .barra-superior {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

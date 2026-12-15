@@ -1,46 +1,34 @@
 import { Component } from '@angular/core';
-
-import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-  IonButton
-} from '@ionic/angular';
-
-import { db } from '../firebase.config';
-
-import {
-  collection,
-  addDoc
-} from 'firebase/firestore';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  templateUrl: 'home.page.html',
-  styleUrls: ['home.page.scss'],
-  imports: [
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonButton
-  ],
-  standalone: true
+  standalone: true,
+  imports: [RouterLink],
+  templateUrl: './home.page.html',
+  styleUrls: ['./home.page.scss']
 })
-
 export class HomePage {
-  async insertar() {
-    try {
-      await addDoc(collection(db, 'productos'), {
-        metros: 15.6,
-        nombre: "Panel doble",
-        precio: 4.7
-      });
 
-      console.log('Datos insertados correctamente');
-    } catch (error) {
-      console.error('Error al insertar:', error);
+  categorias = [
+    {
+      nombre: 'PERFILES',
+      descripcion: 'Vigas, tubos, perfiles y más.',
+      imagen: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=900',
+      enlace: '/productos'
+    },
+    {
+      nombre: 'CHAPAS',
+      descripcion: 'Lisas, galvanizadas y perforadas.',
+      imagen: 'https://images.unsplash.com/photo-1567789884554-0b844b597180?w=900',
+      enlace: '/productos'
+    },
+    {
+      nombre: 'TUBOS',
+      descripcion: 'Estructurales, redondos y cuadrados.',
+      imagen: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=900',
+      enlace: '/productos'
     }
-  }
+  ];
+
 }
